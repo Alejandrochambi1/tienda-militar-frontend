@@ -1,0 +1,686 @@
+.mistock-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #f5f5f0;
+  min-height: calc(100vh - 120px);
+}
+
+.mistock-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #4B5320;
+}
+
+.mistock-header h1 {
+  color: #4B5320;
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+
+.mistock-header p {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+.alert-success, .alert-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  animation: slideIn 0.3s ease;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.stock-tab-content, .novedades-tab-content {
+  padding: 10px 0;
+}
+
+.stock-header, .novedades-header {
+  margin-bottom: 24px;
+}
+
+.stock-header h3, .novedades-header h3 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 20px;
+}
+
+.stock-subtitle, .novedades-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.stock-info-text, .novedades-info {
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Tabla de stock */
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stock-table thead tr {
+  background: #4B5320;
+  color: white;
+}
+
+.stock-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stock-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+
+.stock-table tr:last-child td {
+  border-bottom: none;
+}
+
+.stock-table tr:hover {
+  background-color: #f9f9f5;
+}
+
+/* Filas criticas y agotadas */
+.stock-table tr.critical-row {
+  background-color: #fff8e1;
+  border-left: 4px solid #ff9800;
+}
+
+.stock-table tr.agotado-row {
+  background-color: #fef2f2;
+  opacity: 0.8;
+}
+
+/* Resumen de stock */
+.stock-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.resumen-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.resumen-card.critico {
+  border-left: 4px solid #ff9800;
+}
+
+.resumen-card.agotado {
+  border-left: 4px solid #dc3545;
+}
+
+.resumen-card.disponible {
+  border-left: 4px solid #28a745;
+}
+
+.resumen-icon {
+  font-size: 32px;
+}
+
+.resumen-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.resumen-numero {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+.resumen-label {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Celdas */
+.producto-cell .producto-nombre {
+  font-weight: 600;
+  color: #333;
+}
+
+.detalles-cell {
+  font-size: 13px;
+}
+
+.detalle-item {
+  margin-bottom: 2px;
+  color: #666;
+}
+
+.stock-cell {
+  min-width: 180px;
+}
+
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stock-cantidad {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.stock-cantidad.stock-critico {
+  color: #ff9800;
+}
+
+.stock-cantidad.stock-agotado {
+  color: #dc3545;
+}
+
+.stock-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stock-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.stock-bar-fill.bar-normal {
+  background-color: #4B5320;
+}
+
+.stock-bar-fill.bar-critico {
+  background-color: #ff9800;
+}
+
+.stock-bar-fill.bar-agotado {
+  background-color: #dc3545;
+}
+
+.stock-minimo {
+  font-size: 11px;
+  color: #666;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.estado-critico {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.estado-agotado {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.estado-ok {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.recomendacion {
+  font-size: 10px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.acciones-cell {
+  white-space: nowrap;
+}
+
+/* Novedades en tarjetas */
+.novedades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.novedad-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.novedad-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.novedad-card-image {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.novedad-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.novedad-card-image-placeholder {
+  font-size: 48px;
+  color: white;
+  opacity: 0.8;
+}
+
+.novedad-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.novedad-card-info {
+  padding: 16px;
+}
+
+.novedad-card-title {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.novedad-card-descripcion {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.novedad-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-badge {
+  font-size: 11px;
+  padding: 4px 8px;
+  background: #f0f0eb;
+  border-radius: 6px;
+  color: #4B5320;
+}
+
+.novedad-card-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #4B5320;
+  margin-bottom: 12px;
+}
+
+.novedad-card-stock {
+  margin-bottom: 16px;
+}
+
+.stock-central {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #e8f0fe;
+  color: #004085;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Central en tarjetas */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.central-grid {
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #e0e0e0;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.product-card.critical-card {
+  border-left: 4px solid #ff9800;
+}
+
+.product-card.agotado-card {
+  border-left: 4px solid #dc3545;
+  opacity: 0.8;
+}
+
+.product-card-image {
+  position: relative;
+  height: 180px;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-image-placeholder {
+  font-size: 48px;
+  color: #999;
+}
+
+.critico-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ff9800;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.agotado-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #dc3545;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ok-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.product-card-info {
+  padding: 16px;
+}
+
+.product-card-title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.product-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.product-card-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4B5320;
+  margin-bottom: 12px;
+}
+
+.product-card-stock {
+  margin-bottom: 16px;
+}
+
+.stock-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.stock-quantity {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stock-quantity.stock-critico {
+  color: #ff9800;
+}
+
+.stock-quantity.stock-agotado {
+  color: #dc3545;
+}
+
+.central-actions {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.info-text {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Loading y empty states */
+.loading-state {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 16px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #4B5320;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 16px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Modal */
+.pedido-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.producto-info-modal {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.producto-info-modal strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #333;
+}
+
+.detalles-modal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.cantidad-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cantidad-field label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.cantidad-field input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.modal-nota {
+  padding: 12px;
+  background: #e8f0fe;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #004085;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mistock-container {
+    padding: 16px;
+  }
+  
+  .stock-resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .novedades-grid,
+  .products-grid,
+  .central-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .product-card-title,
+  .novedad-card-title {
+    font-size: 16px;
+  }
+  
+  .product-card-price,
+  .novedad-card-price {
+    font-size: 18px;
+  }
+  
+  .modal-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-buttons button {
+    width: 100%;
+  }
+  
+  .detalles-cell,
+  .estado-cell,
+  .acciones-cell {
+    font-size: 12px;
+  }
+  
+  .stock-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

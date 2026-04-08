@@ -1,0 +1,32 @@
+/* src/layouts/PublicLayout.css */
+
+.tm-public-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--white-smoke);
+}
+
+.tm-public-main {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.tm-public-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tm-public-main {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .tm-public-main {
+    padding: 10px;
+  }
+}

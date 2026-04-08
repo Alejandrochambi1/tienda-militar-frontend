@@ -1,0 +1,99 @@
+/* src/components/ui/Table/Table.css */
+
+.tm-table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background-color: white;
+  margin-bottom: 20px;
+}
+
+.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 500px;
+}
+
+.tm-table th,
+.tm-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tm-table th {
+  background: linear-gradient(135deg, var(--black-cobra) 0%, #2a2a2a 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  position: sticky;
+  top: 0;
+}
+
+.tm-table-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.tm-table-sortable:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tm-table-sort-icon {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.tm-table tbody tr {
+  transition: background 0.2s;
+}
+
+.tm-table tbody tr:hover {
+  background-color: var(--white-smoke);
+}
+
+.tm-table tr.critical-row {
+  background-color: rgba(139, 0, 0, 0.05);
+  border-left: 4px solid var(--accent-red);
+}
+
+.tm-table tr.critical-row td:first-child {
+  border-left: 4px solid var(--accent-red);
+}
+
+.tm-table-empty {
+  text-align: center;
+  padding: 40px !important;
+  color: #999;
+}
+
+.tm-table-loading {
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+}
+
+.tm-table-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-olive);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tm-table th,
+  .tm-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

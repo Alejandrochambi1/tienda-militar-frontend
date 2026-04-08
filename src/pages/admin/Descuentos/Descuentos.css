@@ -1,0 +1,371 @@
+/* src/pages/admin/Descuentos/Descuentos.css */
+
+/* ========================================================
+   CONTENEDOR PRINCIPAL
+   ======================================================== */
+.descuentos-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: calc(100vh - 120px);
+}
+
+/* ========================================================
+   HEADER
+   ======================================================== */
+.descuentos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.descuentos-title-section {
+  flex: 1;
+}
+
+.descuentos-title {
+  color: var(--primary-olive);
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.descuentos-subtitle {
+  color: #6c757d;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ========================================================
+   ALERTAS (SUCCESS / ERROR)
+   ======================================================== */
+.descuentos-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.descuentos-alert.success {
+  background-color: #d4edda;
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.descuentos-alert.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.alert-icon {
+  font-size: 18px;
+}
+
+/* ========================================================
+   LOADING STATE
+   ======================================================== */
+.descuentos-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-olive);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================================
+   EMPTY STATE
+   ======================================================== */
+.descuentos-empty {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.descuentos-empty h3 {
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.descuentos-empty p {
+  color: #6c757d;
+  margin-bottom: 24px;
+}
+
+/* ========================================================
+   TABLA DE DESCUENTOS
+   ======================================================== */
+.descuentos-table-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.descuentos-row {
+  transition: background-color 0.2s;
+}
+
+.descuentos-row:hover {
+  background-color: #f8f9fa;
+}
+
+.cell-monto .monto-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #e8f0fe;
+  color: var(--primary-olive);
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cell-porcentaje .porcentaje-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #fff3e0;
+  color: #ed6c02;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cell-descuento .descuento-ejemplo {
+  display: flex;
+  flex-direction: column;
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.cell-descuento .descuento-ejemplo small {
+  font-size: 11px;
+  font-weight: normal;
+  color: #6c757d;
+}
+
+.cell-acciones .acciones-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ========================================================
+   FORMULARIO MODAL
+   ======================================================== */
+.descuentos-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.form-label .required {
+  color: var(--accent-red);
+  margin-left: 4px;
+}
+
+.form-input {
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-olive);
+  box-shadow: 0 0 0 3px rgba(75, 83, 32, 0.1);
+}
+
+.form-hint {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* ========================================================
+   VISTA PREVIA DEL DESCUENTO
+   ======================================================== */
+.form-preview {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.preview-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+}
+
+.preview-item.highlight {
+  background-color: rgba(75, 83, 32, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.preview-item.highlight strong {
+  color: var(--primary-olive);
+  font-size: 14px;
+}
+
+.preview-item strong {
+  color: var(--accent-red);
+}
+
+/* ========================================================
+   INFO NOTE
+   ======================================================== */
+.form-info {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background-color: #e7f3ff;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.info-icon {
+  font-size: 18px;
+}
+
+.info-text {
+  font-size: 13px;
+  color: #004085;
+  line-height: 1.5;
+}
+
+/* ========================================================
+   MODAL FOOTER
+   ======================================================== */
+.modal-footer-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
+@media (max-width: 768px) {
+  .descuentos-container {
+    padding: 16px;
+  }
+  
+  .descuentos-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .descuentos-title {
+    font-size: 24px;
+  }
+  
+  .cell-acciones .acciones-group {
+    flex-direction: column;
+  }
+  
+  .preview-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .form-info {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .descuentos-empty {
+    padding: 40px 20px;
+  }
+  
+  .empty-icon {
+    font-size: 48px;
+  }
+  
+  .modal-footer-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-footer-buttons button {
+    width: 100%;
+  }
+}

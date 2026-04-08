@@ -1,0 +1,151 @@
+/* src/components/ui/Button/Button.css */
+
+.tm-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tm-btn-full {
+  width: 100%;
+}
+
+/* Variantes */
+.tm-btn-primary {
+  background: linear-gradient(135deg, var(--primary-olive) 0%, var(--primary-olive-light) 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(75, 83, 32, 0.3);
+}
+
+.tm-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(75, 83, 32, 0.4);
+}
+
+.tm-btn-secondary {
+  background-color: var(--secondary-sand);
+  color: var(--text-dark);
+  box-shadow: 0 2px 4px rgba(195, 176, 145, 0.3);
+}
+
+.tm-btn-secondary:hover:not(:disabled) {
+  background-color: #b8a07e;
+  transform: translateY(-2px);
+}
+
+.tm-btn-danger {
+  background: linear-gradient(135deg, var(--accent-red) 0%, #a00000 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(139, 0, 0, 0.3);
+}
+
+.tm-btn-danger:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 0, 0, 0.4);
+}
+
+.tm-btn-success {
+  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+  color: white;
+}
+
+.tm-btn-success:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.tm-btn-warning {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  color: white;
+}
+
+.tm-btn-warning:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.tm-btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-olive);
+  color: var(--primary-olive);
+}
+
+.tm-btn-outline:hover:not(:disabled) {
+  background: var(--primary-olive);
+  color: white;
+}
+
+/* Tamaños */
+.tm-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.tm-btn-lg {
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+/* Spinner de carga */
+.tm-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Efecto ripple */
+.tm-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.tm-btn:active::after {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .tm-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .tm-btn-sm {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .tm-btn-lg {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}

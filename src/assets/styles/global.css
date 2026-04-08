@@ -1,0 +1,76 @@
+:root {
+  --primary-olive: #4B5320;
+  --primary-olive-light: #5f6829;
+  --secondary-sand: #C3B091;
+  --accent-red: #8B0000;
+  --black-cobra: #1A1A1A;
+  --white-smoke: #F5F5F5;
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --border-color: #ddd;
+  --success-green: #2E7D32;
+  --warning-orange: #FF9800;
+  --info-blue: #1976D2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--white-smoke);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Utilidades */
+.text-critical {
+  color: var(--accent-red);
+}
+
+.bg-critical {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+.text-success {
+  color: var(--success-green);
+}
+
+.text-warning {
+  color: var(--warning-orange);
+}
+
+.text-info {
+  color: var(--info-blue);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--white-smoke);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-sand);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-olive);
+}

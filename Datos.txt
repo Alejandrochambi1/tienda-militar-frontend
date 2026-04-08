@@ -1,0 +1,16 @@
+Sistema inicializado. Usuarios 'admin@tiendamilitar.com' y 'military.juanp.perezm.cbba@gmail.com'
+creados con clave '1234567'.
+
+Contraseña para TODOS: 1234567
+AMINISTRADOR - CENTRAL
+admin@tiendamilitar.com
+1234567
+
+
+ENCARGADO SUPERIOR - CENTRAL
+military.juanp.perezm.cbba@gmail.com
+1234567
+
+
+
+

@@ -1,0 +1,88 @@
+/* src/pages/admin/Proveedores/Proveedores.css */
+
+.proveedores-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.proveedores-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.proveedores-header h2 {
+  color: var(--primary-olive);
+  margin: 0;
+}
+
+.proveedores-header p {
+  color: #666;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.contacto-info {
+  font-size: 12px;
+  color: #666;
+}
+
+.contacto-info .email {
+  color: var(--primary-olive);
+}
+
+.estado-activo-badge {
+  background: var(--primary-olive);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.estado-inactivo-badge {
+  background: #666;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.proveedor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-olive);
+  box-shadow: 0 0 0 2px rgba(75, 83, 32, 0.1);
+}
